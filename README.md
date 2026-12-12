@@ -20,8 +20,13 @@ FPS 60 ↓15 ↑538 | CPU 19 % 62 °C | GPU 22 % 43 °C 3.2 /12.0 GB | RAM 14.3 
 
 ## Скачать
 
+**[Открыть редактор в браузере →](https://godofslaves.github.io/HUDline/)** — ничего
+устанавливать не нужно, страница откроется прямо из GitHub Pages. Файл сцены при этом
+скачивается вам в «Загрузки»: страница работает на вашей машине, наружу ничего не уходит.
+
 **[HUDline.zip](https://github.com/godOFslaves/HUDline/releases/latest/download/HUDline.zip)** — два файла,
-`index.html` и `HUDline.json`. Распакуйте в любую папку.
+`index.html` и `HUDline.json`. Распакуйте в любую папку; редактор откроется двойным щелчком
+и без интернета.
 
 Ни GitHub Actions, ни установщика, ни зависимостей: собранный архив весит меньше 60 КБ.
 Если менять ничего не хотите — берите один `HUDline.json` из архива и пропускайте
@@ -29,7 +34,8 @@ FPS 60 ↓15 ↑538 | CPU 19 % 62 °C | GPU 22 % 43 °C 3.2 /12.0 GB | RAM 14.3 
 
 ## Установка
 
-1. Откройте `index.html` двойным щелчком — это редактор, сетевых запросов в нём нет.
+1. Откройте редактор: [онлайн](https://godofslaves.github.io/HUDline/) или `index.html`
+   из архива двойным щелчком — сетевых запросов в самом файле нет.
 2. Поправьте строку под себя и нажмите **Скачать HUDline.json**.
 3. Положите файл в `C:\ProgramData\FPSMonitor\Scenes\`.
 4. Перезапустите FPS Monitor — сцены читаются только при старте.
@@ -106,10 +112,14 @@ Built to match the Steam overlay and driven by [FPS Monitor](https://fpsmon.com/
 
 ![Editor, English UI](docs/editor-en.png)
 
+**[Open the editor in your browser →](https://godofslaves.github.io/HUDline/)** — nothing to
+install; the page runs on your machine, so the HTML file keeps working with no internet.
+
 **[Download HUDline.zip](https://github.com/godOFslaves/HUDline/releases/latest/download/HUDline.zip)** —
 `index.html` and `HUDline.json`. Unpack anywhere.
 
-1. Open `index.html` — a self-contained editor with zero network calls.
+1. Open the editor: [online](https://godofslaves.github.io/HUDline/) or `index.html` from the
+   archive — the file itself makes no network calls.
 2. Tweak the line and click **Download HUDline.json**.
 3. Put the file into `C:\ProgramData\FPSMonitor\Scenes\`.
 4. Restart FPS Monitor — it reads scenes at startup only.

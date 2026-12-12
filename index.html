@@ -6,105 +6,167 @@
 <title>HUDline — Steam-style OSD for FPS Monitor</title>
 <style>
   :root {
-    --bg:#14171a; --panel:#171a1e; --line:#23282d; --line2:#2b3138;
-    --fg:#d7dbdf; --dim:#8f979e; --dim2:#5b6369;
-    --ok:#6fbf8b; --err:#e0837f;
+    /* слой 1: конкретные значения */
+    --c-bg:#14171a; --c-panel:#171a1e; --c-sunken:#0e1114;
+    --c-line:#23282d; --c-line2:#2b3138;
+    --c-fg:#d7dbdf; --c-fg-strong:#e8ecef;
+    --c-muted:#9aa3ab; --c-faint:#8c949b;
+    --c-accent:#4f93cf;
+    --c-ok:#79c795; --c-err:#e59a95; --c-warn:#dfb877; --c-danger:#c3938f;
+    --s1:4px; --s2:6px; --s3:10px; --s4:14px; --s5:18px;
+    --r-s:3px; --r-m:4px; --r-l:6px;
     --mono:"Consolas","Cascadia Mono",monospace;
+    --sans:"Segoe UI",Tahoma,sans-serif;
+
+    /* слой 2: смысловые имена — вёрстка ссылается только на них */
+    --bg:var(--c-bg); --panel:var(--c-panel); --sunken:var(--c-sunken);
+    --line:var(--c-line); --line2:var(--c-line2);
+    --fg:var(--c-fg); --fg-strong:var(--c-fg-strong);
+    --dim:var(--c-muted); --dim2:var(--c-faint);
+    --accent:var(--c-accent);
+    --ok:var(--c-ok); --err:var(--c-err); --warn:var(--c-warn); --danger:var(--c-danger);
   }
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--fg);
-              font:13px/1.55 "Segoe UI",Tahoma,sans-serif; }
+              font:13px/1.55 var(--sans); }
   body { display:flex; flex-direction:column; min-height:100vh; }
 
-  header { padding:14px 18px 0; display:flex; align-items:flex-start; gap:16px; }
+  header { padding:var(--s4) var(--s5) 0; display:flex; align-items:flex-start; gap:var(--s4); }
   .head-l { flex:1; min-width:0; }
-  h1 { margin:0; font-size:17px; font-weight:600; }
-  h1 small { font-weight:400; color:var(--dim2); font-size:12px; margin-left:8px; }
-  .lang { display:flex; gap:1px; border:1px solid var(--line2); border-radius:4px;
+  h1 { margin:0; font-size:17px; font-weight:600; color:var(--fg-strong); }
+  h1 small { display:inline-block; font-weight:400; color:var(--dim); font-size:12px;
+             margin-left:var(--s2); }
+  .lang { display:flex; gap:1px; border:1px solid var(--line2); border-radius:var(--r-m);
           overflow:hidden; flex:none; }
-  .lang button { background:none; border:0; color:var(--dim2); font:11px var(--mono);
-                 padding:4px 9px; cursor:pointer; letter-spacing:.4px; }
-  .lang button.on { background:#242b32; color:var(--fg); }
-  .lang button:hover { color:var(--fg); }
+  .lang button { background:none; border:0; color:var(--dim); font:12px var(--mono);
+                 padding:6px 10px; cursor:pointer; }
+  .lang button.on { background:#242b32; color:var(--fg-strong); }
+  .lang button:hover { color:var(--fg-strong); background:#1d242a; }
 
-  nav { display:flex; gap:2px; margin-top:12px; border-bottom:1px solid var(--line); }
+  nav { display:flex; gap:2px; margin-top:var(--s3); border-bottom:1px solid var(--line);
+        padding:0 var(--s5); }
   nav button { background:none; border:0; border-bottom:2px solid transparent;
-               color:var(--dim); padding:7px 14px; font:13px "Segoe UI"; cursor:pointer; }
+               color:var(--dim); padding:10px 14px; font:13px var(--sans); cursor:pointer;
+               transition:color .15s, border-color .15s; }
   nav button:hover { color:var(--fg); }
-  nav button.on { color:var(--fg); border-bottom-color:#3d7fb8; }
+  nav button.on { color:var(--fg-strong); border-bottom-color:var(--accent); }
 
-  main { flex:1; padding:16px 18px; }
+  main { flex:1; padding:var(--s3) var(--s5) var(--s5); }
   section { display:none; }
   section.on { display:block; }
   .wrap { max-width:1100px; }
 
-  .previewbox { background:#08090b; border:1px solid var(--line); border-radius:4px;
-                height:52px; overflow-x:auto; overflow-y:hidden; position:relative;
-                margin-bottom:6px; }
+  /* превью прилипает к верху: правя двадцатую строку таблицы, строку видно */
+  .previewbox { background:#08090b; border:1px solid var(--line); border-radius:var(--r-m);
+                height:52px; overflow-x:auto; overflow-y:hidden; position:sticky; top:0;
+                z-index:4; margin:0 0 var(--s2); }
   #preview { position:absolute; left:0; top:0; height:52px; width:100%; white-space:pre; }
-  #preview span { position:absolute; white-space:pre; font-family:Bahnschrift,"Segoe UI",sans-serif; }
-  .meta { color:var(--dim2); font-size:11px; font-family:var(--mono); }
+  #preview span { position:absolute; white-space:pre;
+                  font-family:Bahnschrift,"Segoe UI",sans-serif; }
+  .meta { color:var(--dim); font-size:11px; font-family:var(--mono); }
+  .meta + .row { margin-top:var(--s3); }
 
-  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:12px 0; }
-  label.inl { color:var(--dim); }
-  input[type=text], input[type=number], select {
-    background:#0e1114; color:var(--fg); border:1px solid var(--line2);
-    padding:3px 6px; border-radius:3px; font:12px var(--mono);
+  .row { display:flex; flex-wrap:wrap; gap:var(--s3) var(--s4); align-items:center;
+         margin:var(--s3) 0; }
+  label.inl { color:var(--dim); display:inline-flex; align-items:center; gap:var(--s2); }
+  /* селектор по типу не годится: у полей из JS нет атрибута type,
+     и они получали белый фон браузера вместо тёмного */
+  input:not([type=checkbox]):not([type=radio]), select {
+    background:var(--sunken); color:var(--fg); border:1px solid var(--line2);
+    padding:4px 7px; border-radius:var(--r-s); font:12px var(--mono); min-height:26px;
   }
-  input[type=text]:focus, input[type=number]:focus, select:focus { outline:1px solid #3d7fb8; }
-  input.sm { width:56px; }
-  input.col { width:88px; }
+  input:not([type=checkbox]):not([type=radio]):focus-visible,
+  select:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  input[type=checkbox] { width:15px; height:15px; accent-color:#3d7fb8; }
+  input[type=checkbox]:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  input.sm { width:60px; }
+  input.col { width:92px; }
+  /* только чтение: рамка тише, но текст остаётся контрастным */
+  input[readonly] { background:#11161a; color:#b6bec5; border-color:#262c32;
+                    cursor:default; }
+  input[readonly]:focus-visible { outline-color:var(--line2); }
 
-  table { border-collapse:collapse; width:100%; }
+  /* таблица не вылезает за окно: прокручивается сама */
+  .table-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:720px; }
   th { text-align:left; font-weight:500; color:var(--dim); font-size:12px;
-       padding:6px; border-bottom:1px solid var(--line2); }
-  td { padding:3px 6px; border-bottom:1px solid #1d2226; vertical-align:middle; }
+       padding:var(--s2); border-bottom:1px solid var(--line2); white-space:nowrap; }
+  td { padding:3px var(--s2); border-bottom:1px solid #1d2226; vertical-align:middle; }
   tbody tr:hover td { background:#191d21; }
-  td.n { color:var(--dim2); width:28px; text-align:right; font-family:var(--mono); }
-  td.k { width:88px; color:var(--dim2); font-size:11px; }
-  td input.t { width:100%; min-width:120px; }
+  td.n { color:var(--dim); width:28px; text-align:right; font-family:var(--mono); }
+  td.k { width:88px; color:var(--dim); font-size:11px; }
+  /* сенсоры — самая широкая колонка; подпись получает остаток, но не больше 34% */
+  td input.t { width:100%; }
+  td.sens { width:40%; }
+  td.sens input.t { min-width:0; }
+  .empty { padding:var(--s5) var(--s2); color:var(--dim); }
   .sw { display:inline-block; width:13px; height:13px; border:1px solid #3a4149;
-        vertical-align:middle; margin-right:5px; border-radius:2px; }
-  .del { color:#7a4a48; cursor:pointer; text-decoration:none; }
-  .del:hover { color:#b0605c; }
+        vertical-align:middle; margin-right:var(--s2); border-radius:2px; }
+  .del { color:var(--danger); cursor:pointer; text-decoration:none; font-size:12px; }
+  .del:hover { color:#e0a5a1; text-decoration:underline; }
+  .del:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 
   .btn { background:#2a3f52; color:#e6edf3; border:1px solid #3d5a73;
-         padding:7px 15px; font:13px "Segoe UI"; cursor:pointer; border-radius:4px; }
+         padding:9px 16px; font:13px var(--sans); cursor:pointer;
+         border-radius:var(--r-m); min-height:36px;
+         transition:background .15s, border-color .15s; }
   .btn:hover { background:#33506a; }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .btn.go { background:#1f5137; border-color:#2f7a52; }
   .btn.go:hover { background:#276844; }
-  #status { color:var(--dim); margin-left:12px; }
+  #status { color:var(--dim); margin-left:var(--s3); }
   #status.ok { color:var(--ok); }
   #status.err { color:var(--err); }
-  #status.warn { color:#d6a95e; }
+  #status.warn { color:var(--warn); }
 
-  .doc h2 { font-size:15px; margin:24px 0 8px; color:#e8ecef; }
+  .doc { max-width:74ch; }
+  .doc h2 { font-size:15px; margin:26px 0 var(--s2); color:var(--fg-strong); }
   .doc h2:first-child { margin-top:0; }
-  .doc h3 { font-size:13px; margin:16px 0 6px; color:#b9c1c8; }
-  .doc p, .doc li { color:#c2c9cf; }
-  .doc code { font-family:var(--mono); background:#0e1114; border:1px solid var(--line);
-              padding:1px 5px; border-radius:3px; font-size:12px; color:#cfd6dc; }
-  .doc pre { background:#0b0d0f; border:1px solid var(--line); border-radius:4px;
+  .doc h3 { font-size:13px; margin:16px 0 var(--s2); color:#c9d0d6; }
+  .doc p, .doc li { color:#c8ced4; }
+  .doc code { font-family:var(--mono); background:var(--sunken); border:1px solid var(--line);
+              padding:1px 5px; border-radius:var(--r-s); font-size:12px; color:#dfe5ea;
+              overflow-wrap:anywhere; }
+  .doc pre { background:#0b0d0f; border:1px solid var(--line); border-radius:var(--r-m);
              padding:10px 12px; overflow:auto; font-family:var(--mono); font-size:12px; }
   .doc pre code { background:none; border:0; padding:0; }
-  .doc table { margin:10px 0; }
+  .doc table { margin:10px 0; min-width:0; }
   .doc td, .doc th { border-bottom:1px solid #1d2226; padding:5px 8px; }
-  .note { border-left:3px solid #3d7fb8; background:#12171c; padding:9px 13px;
-          border-radius:0 4px 4px 0; margin:12px 0; }
-  .note.warn { border-left-color:#d6a95e; }
-  .note p { margin:4px 0; }
+  .note { border-left:3px solid var(--accent); background:#12171c; padding:var(--s3) var(--s4);
+          border-radius:0 var(--r-m) var(--r-m) 0; margin:var(--s3) 0; }
+  .note.warn { border-left-color:var(--warn); }
+  .note p { margin:var(--s1) 0; }
   .swatch { display:inline-block; width:11px; height:11px; border-radius:2px;
-            vertical-align:-1px; margin-right:4px; }
+            vertical-align:-1px; margin-right:var(--s1); }
   .steps { counter-reset:s; list-style:none; padding:0; }
-  .steps li { counter-increment:s; position:relative; padding-left:26px; margin:7px 0; }
-  .steps li::before { content:counter(s); position:absolute; left:0; top:1px;
-    width:17px; height:17px; border-radius:50%; background:#242b32; color:#9aa4ad;
-    font:11px var(--mono); text-align:center; line-height:17px; }
-  figure { margin:16px 0; }
-  figure img { max-width:100%; border:1px solid var(--line); border-radius:4px; display:block; }
-  figcaption { color:var(--dim2); font-size:11px; margin-top:5px; }
-  footer { padding:12px 18px; border-top:1px solid var(--line); color:var(--dim2);
+  .steps li { counter-increment:s; position:relative; padding-left:28px; margin:var(--s2) 0; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:2px;
+    width:18px; height:18px; border-radius:50%; background:#242b32; color:var(--dim);
+    font:11px var(--mono); text-align:center; line-height:18px; }
+  figure { margin:var(--s4) 0; }
+  figure img { max-width:100%; border:1px solid var(--line); border-radius:var(--r-m);
+               display:block; }
+  figcaption { color:var(--dim); font-size:11px; margin-top:var(--s1); }
+  footer { padding:var(--s3) var(--s5); border-top:1px solid var(--line); color:var(--dim);
            font-size:11px; }
+
+  /* узкий экран: подписи над полями, а не в строку */
+  @media (max-width:600px) {
+    header { padding:var(--s3) var(--s3) 0; }
+    nav { padding:0 var(--s3); }
+    main { padding:var(--s3) var(--s3) var(--s4); }
+    h1 small { display:block; margin:var(--s1) 0 0; }
+    .row { gap:var(--s2); }
+    /* растягиваем только подписи с полем ввода, флажки остаются слева */
+    label.inl:has(> input[type=text]) { width:100%; justify-content:space-between; }
+    label.inl:has(> input[type=text]) input { width:130px; }
+    label.inl:has(> input[type=checkbox]) { width:100%; justify-content:flex-start; }
+    table { min-width:640px; }
+    footer { padding:var(--s3); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    * { transition:none !important; animation:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -155,6 +217,7 @@
       <span data-t="f_ram_live"></span></label>
   </div>
 
+  <div class="table-wrap">
   <table>
     <thead><tr>
       <th class="n">#</th><th data-t="th_type"></th><th data-t="th_label"></th>
@@ -163,12 +226,13 @@
     </tr></thead>
     <tbody id="rows"></tbody>
   </table>
-
-  <div class="row" style="margin-top:18px">
-    <button class="btn go" onclick="downloadJSON()" data-t="btn_download"></button>
-    <span id="status"></span>
   </div>
-  <div class="meta" style="margin-top:6px" data-t="download_hint"></div>
+
+  <div class="row" style="margin-top:var(--s5)">
+    <button class="btn go" onclick="downloadJSON()" data-t="btn_download"></button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+  <div class="meta" style="margin-top:var(--s2)" data-t="download_hint"></div>
 </div>
 </section>
 
@@ -180,10 +244,10 @@
 
 <h2>Установка</h2>
 <ol class="steps">
-  <li>Откройте эту страницу двойным щелчком, поправьте строку под себя и нажмите
+  <li>Поправьте строку под себя — превью сверху показывает результат — и нажмите
       <b>Скачать HUDline.json</b>.</li>
   <li>Положите скачанный файл в <code>C:\ProgramData\FPSMonitor\Scenes\</code>.
-      Папку можно открыть прямо из проводника, вставив путь в адресную строку.</li>
+      Папку можно открыть из проводника, вставив путь в адресную строку.</li>
   <li>Перезапустите FPS Monitor — сцены читаются только при старте.</li>
   <li>Выберите сцену <b>HUDline</b> в списке сцен программы. Она запомнится.</li>
   <li>В игре нажмите <kbd>F11</kbd>. Если игра была запущена раньше — перезапустите её,
@@ -191,14 +255,15 @@
 </ol>
 
 <div class="note">
-  <p>Если сцена с таким именем уже есть, файл её заменит — это нормально.
-  Прежняя версия останется рядом как <code>HUDline.json.bak</code>, если вы её
-  сохранили сами.</p>
+  <p>Страница работает одинаково из интернета и с диска: она целиком лежит в одном файле
+  и не обращается наружу. Скачанный <code>index.html</code> открывается двойным щелчком
+  и без сети.</p>
 </div>
 
-<p>Браузер, открытый двойным щелчком, не имеет права писать на диск: страница получает
-<code>origin: null</code>, и запрос доступа к папке отклоняется. Поэтому файл скачивается,
-а кладёте его вы — это две секунды и никаких скриптов.</p>
+<p>Файл нельзя записать в папку сцен напрямую: браузер не даёт странице доступ к
+системным папкам — открытой с диска он выдаёт <code>origin: null</code>, а с сайта
+требует отдельного разрешения. Поэтому JSON скачивается, а кладёте его вы: две секунды,
+и никаких скриптов на машине.</p>
 
 <h2>Объём видеопамяти</h2>
 <p>Полного объёма VRAM нет ни сенсором, ни макросом: ёмкость — статичный параметр,
@@ -278,7 +343,8 @@
 
 <h2>Install</h2>
 <ol class="steps">
-  <li>Open this page, tweak the line to taste and click <b>Download HUDline.json</b>.</li>
+  <li>Tweak the line to taste — the preview above shows the result — and click
+      <b>Download HUDline.json</b>.</li>
   <li>Drop the downloaded file into <code>C:\ProgramData\FPSMonitor\Scenes\</code>.
       You can paste that path into the Explorer address bar.</li>
   <li>Restart FPS Monitor — scenes are read only at startup.</li>
@@ -288,12 +354,14 @@
 </ol>
 
 <div class="note">
-  <p>If a scene with that name already exists, the file replaces it. That is expected.</p>
+  <p>The page behaves the same online and from disk: it is a single file and never calls out.
+  A downloaded <code>index.html</code> opens by double click and works without a network.</p>
 </div>
 
-<p>A page opened from disk cannot write to your folder: the browser gives it
-<code>origin: null</code> and rejects any folder-permission request. So the file gets
-downloaded and you move it — two seconds, no scripts.</p>
+<p>The file cannot be written into the scenes folder directly: browsers do not let a page
+touch system folders — from disk it gets <code>origin: null</code>, from a site it needs an
+explicit permission prompt. So the JSON gets downloaded and you move it — two seconds, and
+no scripts running on your machine.</p>
 
 <h2>Video memory size</h2>
 <p>FPS Monitor has no sensor or macro for total VRAM. Capacity is a static value, and
@@ -534,6 +602,7 @@ const I18N = {
     status_ready: "готово",
     status_saved: "файл скачан · положите его в Scenes и перезапустите FPS Monitor",
     status_color: "цвет пишется как #RRGGBB",
+    empty: "в строке ничего нет — добавьте части заново",
     meta: (n, z, shift, ink) =>
       `слоты ${n} px · масштаб ${z}× · в игре сдвиг ${shift}, чернила с ${ink} px`,
     footer: "HUDline · Steam-подобный OSD для FPS Monitor · MIT · ни одного сетевого запроса"
@@ -553,6 +622,7 @@ const I18N = {
     status_ready: "ready",
     status_saved: "file downloaded · move it to Scenes and restart FPS Monitor",
     status_color: "colour is written as #RRGGBB",
+    empty: "the line is empty — add parts again",
     meta: (n, z, shift, ink) =>
       `slots ${n} px · zoom ${z}× · in game shift ${shift}, ink starts at ${ink} px`,
     footer: "HUDline · Steam-style OSD for FPS Monitor · MIT · zero network requests"
@@ -663,45 +733,54 @@ const KIND_KEY = { cap:"kind_cap", grp:"kind_grp", sep:"kind_sep", clock:"kind_c
 function renderTable() {
   let html = "";
   PARTS.forEach((p, i) => {
+    const rowNo = i + 1;
+    const aLabel = `${T("th_label")}: ${T(KIND_KEY[p.kind] || p.kind)} ${rowNo}`;
+    const aSens  = `${T("th_sensors")} ${rowNo}`;
+    const aColor = `${T("th_color")} ${rowNo}`;
+    const aSlot  = `${T("th_slot")} ${rowNo}`;
+    const aGap   = `${T("th_gap")} ${rowNo}`;
     html += "<tr>";
-    html += `<td class="n">${i + 1}</td>`;
+    html += `<td class="n">${rowNo}</td>`;
     html += `<td class="k">${esc(T(KIND_KEY[p.kind] || p.kind))}</td>`;
 
     if (p.kind === "grp" || p.kind === "clock") {
       const v = p.kind === "clock" ? T("ph_clock") : p.dev;
-      html += `<td><input class="t" style="color:#6d757c" value="${esc(v)}" disabled></td>`;
+      html += `<td><input class="t" value="${esc(v)}" readonly
+        aria-label="${esc(aLabel)}"></td>`;
     } else if (p.vram) {
-      html += `<td><input class="t" value="${esc(T("ph_vram"))}" style="color:#6d757c" disabled></td>`;
+      html += `<td><input class="t" value="${esc(T("ph_vram"))}" readonly
+        aria-label="${esc(aLabel)}"></td>`;
     } else {
-      html += `<td><input class="t" value="${esc(p.text)}"
+      html += `<td><input class="t" value="${esc(p.text)}" aria-label="${esc(aLabel)}"
         onchange="setField(${i},'text',this.value)"></td>`;
     }
 
     if (p.kind === "grp") {
-      html += `<td><input class="t" value="${esc(p.sensors.join(", "))}"
-        onchange="setSensors(${i},this.value)">
+      html += `<td class="sens"><input class="t" value="${esc(p.sensors.join(", "))}"
+        aria-label="${esc(aSens)}" onchange="setSensors(${i},this.value)">
         <label class="inl" style="font-size:11px">
         <input type="checkbox" ${p.units ? "checked" : ""}
           onchange="setField(${i},'units',this.checked)"> ${esc(T("units"))}</label></td>`;
     } else if (p.kind === "clock") {
-      html += `<td><input class="t" style="color:#6d757c"
-        value="${esc(T("clockmode"))}" disabled></td>`;
+      html += `<td class="sens"><input class="t" value="${esc(T("clockmode"))}" readonly
+        aria-label="${esc(aSens)}"></td>`;
     } else {
       html += "<td></td>";
     }
 
     html += `<td><span class="sw" style="background:${p.color}"></span>
-      <input class="col" value="${p.color.toUpperCase()}"
+      <input class="col" value="${p.color.toUpperCase()}" aria-label="${esc(aColor)}"
         onchange="setColor(${i},this.value)"></td>`;
-    html += `<td><input class="sm" value="${p.slot}"
+    html += `<td><input class="sm" value="${p.slot}" aria-label="${esc(aSlot)}"
       onchange="setField(${i},'slot',this.value)"></td>`;
-    html += `<td><input class="sm" value="${p.gap}"
+    html += `<td><input class="sm" value="${p.gap}" aria-label="${esc(aGap)}"
       onchange="setField(${i},'gap',this.value)"></td>`;
     html += `<td>${p.kind === "clock" ? "" :
-      `<a class="del" href="#" onclick="delPart(${i});return false">${esc(T("remove"))}</a>`}</td>`;
+      `<a class="del" href="#" role="button" aria-label="${esc(T("remove"))} ${rowNo}"
+        onclick="delPart(${i});return false">${esc(T("remove"))}</a>`}</td>`;
     html += "</tr>";
   });
-  $("rows").innerHTML = html;
+  $("rows").innerHTML = html || `<tr><td class="empty" colspan="8">${esc(T("empty"))}</td></tr>`;
 }
 
 function setField(i, key, val) {
@@ -838,14 +917,16 @@ document.querySelectorAll(".lang button").forEach(b => {
 });
 
 /* ---------------------------------------------------------------- вкладки */
+function showTab(name) {
+  document.querySelectorAll("nav button").forEach(x =>
+    x.classList.toggle("on", x.dataset.tab === name));
+  document.querySelectorAll("section").forEach(x =>
+    x.classList.toggle("on", x.id === name));
+}
 document.querySelectorAll("nav button").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
-    document.querySelectorAll("section").forEach(x => x.classList.remove("on"));
-    b.classList.add("on");
-    $(b.dataset.tab).classList.add("on");
-  };
+  b.onclick = () => showTab(b.dataset.tab);
 });
+showTab("edit");
 
 applyLang();
 </script>
