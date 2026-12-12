@@ -1,8 +1,12 @@
 # HUDline
 
+[![HUDline — строка OSD в стиле Steam Overlay для любой игры](docs/social-preview.png)](https://godofslaves.github.io/HUDline/)
+
 **A Steam-style OSD line for any game — one line, every launcher.**
 
 Русский · [English](#english)
+
+**[Открыть редактор в браузере →](https://godofslaves.github.io/HUDline/)**
 
 Оверлей Steam показывает кадры только в играх Steam. Всё остальное — Epic, GOG,
 Battle.net, обычный `.exe` с рабочего стола — остаётся без счётчика или обзаводится
