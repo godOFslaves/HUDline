@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUDline — Steam-style OSD for FPS Monitor</title>
+<style>
+  :root {
+    --bg:#14171a; --panel:#171a1e; --line:#23282d; --line2:#2b3138;
+    --fg:#d7dbdf; --dim:#8f979e; --dim2:#5b6369;
+    --ok:#6fbf8b; --err:#e0837f;
+    --mono:"Consolas","Cascadia Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg);
+              font:13px/1.55 "Segoe UI",Tahoma,sans-serif; }
+  body { display:flex; flex-direction:column; min-height:100vh; }
+
+  header { padding:14px 18px 0; display:flex; align-items:flex-start; gap:16px; }
+  .head-l { flex:1; min-width:0; }
+  h1 { margin:0; font-size:17px; font-weight:600; }
+  h1 small { font-weight:400; color:var(--dim2); font-size:12px; margin-left:8px; }
+  .lang { display:flex; gap:1px; border:1px solid var(--line2); border-radius:4px;
+          overflow:hidden; flex:none; }
+  .lang button { background:none; border:0; color:var(--dim2); font:11px var(--mono);
+                 padding:4px 9px; cursor:pointer; letter-spacing:.4px; }
+  .lang button.on { background:#242b32; color:var(--fg); }
+  .lang button:hover { color:var(--fg); }
+
+  nav { display:flex; gap:2px; margin-top:12px; border-bottom:1px solid var(--line); }
+  nav button { background:none; border:0; border-bottom:2px solid transparent;
+               color:var(--dim); padding:7px 14px; font:13px "Segoe UI"; cursor:pointer; }
+  nav button:hover { color:var(--fg); }
+  nav button.on { color:var(--fg); border-bottom-color:#3d7fb8; }
+
+  main { flex:1; padding:16px 18px; }
+  section { display:none; }
+  section.on { display:block; }
+  .wrap { max-width:1100px; }
+
+  .previewbox { background:#08090b; border:1px solid var(--line); border-radius:4px;
+                height:52px; overflow-x:auto; overflow-y:hidden; position:relative;
+                margin-bottom:6px; }
+  #preview { position:absolute; left:0; top:0; height:52px; width:100%; white-space:pre; }
+  #preview span { position:absolute; white-space:pre; font-family:Bahnschrift,"Segoe UI",sans-serif; }
+  .meta { color:var(--dim2); font-size:11px; font-family:var(--mono); }
+
+  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin:12px 0; }
+  label.inl { color:var(--dim); }
+  input[type=text], input[type=number], select {
+    background:#0e1114; color:var(--fg); border:1px solid var(--line2);
+    padding:3px 6px; border-radius:3px; font:12px var(--mono);
+  }
+  input[type=text]:focus, input[type=number]:focus, select:focus { outline:1px solid #3d7fb8; }
+  input.sm { width:56px; }
+  input.col { width:88px; }
+
+  table { border-collapse:collapse; width:100%; }
+  th { text-align:left; font-weight:500; color:var(--dim); font-size:12px;
+       padding:6px; border-bottom:1px solid var(--line2); }
+  td { padding:3px 6px; border-bottom:1px solid #1d2226; vertical-align:middle; }
+  tbody tr:hover td { background:#191d21; }
+  td.n { color:var(--dim2); width:28px; text-align:right; font-family:var(--mono); }
+  td.k { width:88px; color:var(--dim2); font-size:11px; }
+  td input.t { width:100%; min-width:120px; }
+  .sw { display:inline-block; width:13px; height:13px; border:1px solid #3a4149;
+        vertical-align:middle; margin-right:5px; border-radius:2px; }
+  .del { color:#7a4a48; cursor:pointer; text-decoration:none; }
+  .del:hover { color:#b0605c; }
+
+  .btn { background:#2a3f52; color:#e6edf3; border:1px solid #3d5a73;
+         padding:7px 15px; font:13px "Segoe UI"; cursor:pointer; border-radius:4px; }
+  .btn:hover { background:#33506a; }
+  .btn.go { background:#1f5137; border-color:#2f7a52; }
+  .btn.go:hover { background:#276844; }
+  #status { color:var(--dim); margin-left:12px; }
+  #status.ok { color:var(--ok); }
+  #status.err { color:var(--err); }
+  #status.warn { color:#d6a95e; }
+
+  .doc h2 { font-size:15px; margin:24px 0 8px; color:#e8ecef; }
+  .doc h2:first-child { margin-top:0; }
+  .doc h3 { font-size:13px; margin:16px 0 6px; color:#b9c1c8; }
+  .doc p, .doc li { color:#c2c9cf; }
+  .doc code { font-family:var(--mono); background:#0e1114; border:1px solid var(--line);
+              padding:1px 5px; border-radius:3px; font-size:12px; color:#cfd6dc; }
+  .doc pre { background:#0b0d0f; border:1px solid var(--line); border-radius:4px;
+             padding:10px 12px; overflow:auto; font-family:var(--mono); font-size:12px; }
+  .doc pre code { background:none; border:0; padding:0; }
+  .doc table { margin:10px 0; }
+  .doc td, .doc th { border-bottom:1px solid #1d2226; padding:5px 8px; }
+  .note { border-left:3px solid #3d7fb8; background:#12171c; padding:9px 13px;
+          border-radius:0 4px 4px 0; margin:12px 0; }
+  .note.warn { border-left-color:#d6a95e; }
+  .note p { margin:4px 0; }
+  .swatch { display:inline-block; width:11px; height:11px; border-radius:2px;
+            vertical-align:-1px; margin-right:4px; }
+  .steps { counter-reset:s; list-style:none; padding:0; }
+  .steps li { counter-increment:s; position:relative; padding-left:26px; margin:7px 0; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:1px;
+    width:17px; height:17px; border-radius:50%; background:#242b32; color:#9aa4ad;
+    font:11px var(--mono); text-align:center; line-height:17px; }
+  figure { margin:16px 0; }
+  figure img { max-width:100%; border:1px solid var(--line); border-radius:4px; display:block; }
+  figcaption { color:var(--dim2); font-size:11px; margin-top:5px; }
+  footer { padding:12px 18px; border-top:1px solid var(--line); color:var(--dim2);
+           font-size:11px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-l">
+    <h1>HUDline <small data-t="tagline"></small></h1>
+  </div>
+  <div class="lang">
+    <button data-lang="ru">RU</button>
+    <button data-lang="en">EN</button>
+  </div>
+</header>
+
+<nav>
+  <button data-tab="edit" data-t="tab_edit"></button>
+  <button data-tab="help" data-t="tab_help"></button>
+  <button data-tab="about" data-t="tab_about"></button>
+</nav>
+
+<main>
+<!-- ============================================================ EDITOR -->
+<section id="edit" class="on">
+<div class="wrap">
+
+  <div class="previewbox"><div id="preview"></div></div>
+  <div class="meta" id="meta">—</div>
+
+  <div class="row">
+    <label class="inl"><span data-t="f_screen"></span>
+      <input type="text" id="screenW" class="sm" value="2560" onchange="refresh()">
+    </label>
+    <label class="inl"><span data-t="f_zoom"></span>
+      <select id="zoom" onchange="refresh()">
+        <option value="0" selected data-t="f_zoom_fit"></option>
+        <option value="1">1×</option>
+        <option value="2">2×</option>
+        <option value="3">3×</option>
+      </select>
+    </label>
+    <label class="inl"><span data-t="f_vram"></span>
+      <input type="text" id="vram" class="sm" value="12.0" onchange="refresh()">
+    </label>
+    <label class="inl"><span data-t="f_ram"></span>
+      <input type="text" id="ramTotal" class="sm" value="32.0" onchange="refresh()">
+    </label>
+    <label class="inl"><input type="checkbox" id="ramLive" onchange="refresh()">
+      <span data-t="f_ram_live"></span></label>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th class="n">#</th><th data-t="th_type"></th><th data-t="th_label"></th>
+      <th data-t="th_sensors"></th><th data-t="th_color"></th>
+      <th data-t="th_slot"></th><th data-t="th_gap"></th><th></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="row" style="margin-top:18px">
+    <button class="btn go" onclick="downloadJSON()" data-t="btn_download"></button>
+    <span id="status"></span>
+  </div>
+  <div class="meta" style="margin-top:6px" data-t="download_hint"></div>
+</div>
+</section>
+
+<!-- ============================================================== HELP -->
+<section id="help" class="doc">
+<div class="wrap">
+
+<div data-lang-block="ru">
+
+<h2>Установка</h2>
+<ol class="steps">
+  <li>Откройте эту страницу двойным щелчком, поправьте строку под себя и нажмите
+      <b>Скачать HUDline.json</b>.</li>
+  <li>Положите скачанный файл в <code>C:\ProgramData\FPSMonitor\Scenes\</code>.
+      Папку можно открыть прямо из проводника, вставив путь в адресную строку.</li>
+  <li>Перезапустите FPS Monitor — сцены читаются только при старте.</li>
+  <li>Выберите сцену <b>HUDline</b> в списке сцен программы. Она запомнится.</li>
+  <li>В игре нажмите <kbd>F11</kbd>. Если игра была запущена раньше — перезапустите её,
+      иначе оверлей не подцепится.</li>
+</ol>
+
+<div class="note">
+  <p>Если сцена с таким именем уже есть, файл её заменит — это нормально.
+  Прежняя версия останется рядом как <code>HUDline.json.bak</code>, если вы её
+  сохранили сами.</p>
+</div>
+
+<p>Браузер, открытый двойным щелчком, не имеет права писать на диск: страница получает
+<code>origin: null</code>, и запрос доступа к папке отклоняется. Поэтому файл скачивается,
+а кладёте его вы — это две секунды и никаких скриптов.</p>
+
+<h2>Объём видеопамяти</h2>
+<p>Полного объёма VRAM нет ни сенсором, ни макросом: ёмкость — статичный параметр,
+и HWInfo (на его данных работает FPS Monitor) сознательно не отдаёт её как сенсор.
+Поэтому знаменатель <code>/ 12.0 GB</code> — вписанное число, один раз под свою карту.</p>
+
+<h3>NVIDIA — точнее всего</h3>
+<pre><code>nvidia-smi --query-gpu=memory.total --format=csv</code></pre>
+<p>Ответ вида <code>12282 MiB</code>; делим на 1024, получаем <code>12.0</code>.</p>
+
+<h3>Без командной строки</h3>
+<p>Диспетчер задач → «Производительность» → «Графический процессор» → «Выделенная память
+графического процессора». Либо GPU-Z, поле <i>Memory Size</i>.</p>
+
+<p>Пишите в гигабайтах с одним знаком после точки: <code>8.0</code>, <code>12.0</code>,
+<code>16.0</code>, <code>24.0</code> — рядом стоят значения сенсоров в том же формате.</p>
+
+<h2>Объём оперативной памяти</h2>
+<p>У RAM наоборот: полный объём есть живым сенсором <code>PHYS_TOTAL</code>, и по умолчанию
+он и стоит в знаменателе — <code>14.3 / 32.0 GB</code> подхватывается само.
+Галочка «ОЗУ брать из сенсора» переключает на ручное число.</p>
+
+<h2>Слот и отступ</h2>
+<p>FPS Monitor игнорирует выравнивание у групп сенсоров, а прижать части друг к другу
+нечем — формул в программе нет. Поэтому каждая часть стоит на своих координатах,
+а ширина слота рассчитана на <i>худший случай</i>:</p>
+<ul>
+  <li>FPS — 24 px, потому что кадров бывает и 6, и 1562;</li>
+  <li>загрузка CPU — 64 px под «100 % 100 °C».</li>
+</ul>
+<p>Слот меньше значения не сдвинет соседей — цифры просто наедутся друг на друга.
+Меняете сенсор — пересчитайте слот.</p>
+
+<h2>Проверенные сенсоры</h2>
+<table>
+  <tr><th>Сенсор</th><th>Что печатает</th></tr>
+  <tr><td><code>FPS_CURRENT</code></td><td>текущие кадры в секунду</td></tr>
+  <tr><td><code>FPS_MIN</code>, <code>FPS_MAX</code></td><td>минимум и максимум с начала сессии</td></tr>
+  <tr><td><code>CPUA_LOAD</code></td><td>загрузка процессора, %</td></tr>
+  <tr><td><code>CPUA_PACKAGE_TEMP</code></td><td>температура процессора, °C</td></tr>
+  <tr><td><code>GPU_CORE_LOAD</code></td><td>загрузка видеокарты, %</td></tr>
+  <tr><td><code>GPU_CORE_TEMP</code></td><td>температура видеокарты, °C</td></tr>
+  <tr><td><code>GPU_MEM_USAGE</code></td><td>занятая видеопамять, <b>гигабайты</b> (не проценты)</td></tr>
+  <tr><td><code>PHYS_LOAD</code></td><td>занятая оперативная память, ГБ</td></tr>
+  <tr><td><code>PHYS_TOTAL</code></td><td>полный объём ОЗУ, печатает <code>32.0 GB</code></td></tr>
+</table>
+
+<h2>Макросы <code>${...}</code></h2>
+<p>В текстовых полях FPS Monitor подставляет значения по имени. Проверено:</p>
+<table>
+  <tr><th>Макрос</th><th>Результат</th></tr>
+  <tr><td><code>${GPU0}</code>, <code>${GPU0/s}</code></td><td>имя видеокарты, полное и короткое</td></tr>
+  <tr><td><code>${CPU0}</code>, <code>${CPU0/s}</code></td><td>имя процессора, полное и короткое</td></tr>
+  <tr><td><code>${GPU0_MEM}</code></td><td><b>занятая</b> видеопамять, ГБ</td></tr>
+  <tr><td><code>${RAM_TOTAL}</code></td><td>объём ОЗУ, но без пробела: <code>32GB</code></td></tr>
+  <tr><td><code>${CPU0_USAGE}</code></td><td>загрузка процессора</td></tr>
+  <tr><td><code>${DISK0_TOTAL}</code>, <code>${DISK0_FREE}</code></td><td>объём и свободное место диска</td></tr>
+  <tr><td><code>${DAYWEEK/c}</code>, <code>${DAY/s}</code>, <code>${MONTH/sc}</code>, <code>${YEAR}</code></td><td>календарь; <code>/s</code> коротко, <code>/c</code> заглавными</td></tr>
+  <tr><td><code>${TIME}</code></td><td>текущее время</td></tr>
+</table>
+<div class="note warn">
+  <p>Полного объёма видеопамяти нет и здесь: <code>${GPU0_MEM}</code> — занятая память.</p>
+</div>
+
+<h2>Строки нет в игре</h2>
+<ol>
+  <li>FPS Monitor перезапускали после установки сцены? Без этого её не прочитать.</li>
+  <li>Оверлей включён? Клавиша по умолчанию — <kbd>F11</kbd>.</li>
+  <li>Игра запускалась до FPS Monitor? Перезапустите игру — хук цепляется при старте.</li>
+  <li>Сцена выбрана? В программе должна стоять активной <b>HUDline</b>.</li>
+  <li>Игра в полноэкранном эксклюзивном режиме? Попробуйте «окно без рамки».</li>
+</ol>
+
+</div>
+
+<div data-lang-block="en">
+
+<h2>Install</h2>
+<ol class="steps">
+  <li>Open this page, tweak the line to taste and click <b>Download HUDline.json</b>.</li>
+  <li>Drop the downloaded file into <code>C:\ProgramData\FPSMonitor\Scenes\</code>.
+      You can paste that path into the Explorer address bar.</li>
+  <li>Restart FPS Monitor — scenes are read only at startup.</li>
+  <li>Pick <b>HUDline</b> from the scene list. The program remembers it.</li>
+  <li>Press <kbd>F11</kbd> in game. If the game started before FPS Monitor, restart it,
+      otherwise the overlay hook will not attach.</li>
+</ol>
+
+<div class="note">
+  <p>If a scene with that name already exists, the file replaces it. That is expected.</p>
+</div>
+
+<p>A page opened from disk cannot write to your folder: the browser gives it
+<code>origin: null</code> and rejects any folder-permission request. So the file gets
+downloaded and you move it — two seconds, no scripts.</p>
+
+<h2>Video memory size</h2>
+<p>FPS Monitor has no sensor or macro for total VRAM. Capacity is a static value, and
+HWInfo (which FPS Monitor uses for sensors) deliberately does not expose it as one.
+That is why the denominator <code>/ 12.0 GB</code> is a typed constant, set once for
+your card.</p>
+
+<h3>NVIDIA — most accurate</h3>
+<pre><code>nvidia-smi --query-gpu=memory.total --format=csv</code></pre>
+<p>It prints something like <code>12282 MiB</code>; divide by 1024 to get <code>12.0</code>.</p>
+
+<h3>No command line</h3>
+<p>Task Manager → Performance → GPU → “Dedicated GPU memory”. Or GPU-Z, field
+<i>Memory Size</i>.</p>
+
+<p>Enter gigabytes with one decimal: <code>8.0</code>, <code>12.0</code>, <code>16.0</code>,
+<code>24.0</code> — sensor values sit next to it in the same format.</p>
+
+<h2>System memory size</h2>
+<p>RAM is the opposite case: total size <i>is</i> a live sensor (<code>PHYS_TOTAL</code>),
+and it is used by default — <code>14.3 / 32.0 GB</code> updates itself. The checkbox
+switches to a typed number.</p>
+
+<h2>Slot and gap</h2>
+<p>FPS Monitor ignores alignment on sensor groups, and there is no way to glue parts
+together — the program has no formulas. So every part has fixed coordinates, and each
+slot is sized for the <i>worst case</i>:</p>
+<ul>
+  <li>FPS — 24 px, because the counter can read 6 or 1562;</li>
+  <li>CPU load — 64 px, for “100 % 100 °C”.</li>
+</ul>
+<p>A slot narrower than the value will not push its neighbours; digits just overlap.
+Change a sensor — recompute its slot.</p>
+
+<h2>Verified sensors</h2>
+<table>
+  <tr><th>Sensor</th><th>Prints</th></tr>
+  <tr><td><code>FPS_CURRENT</code></td><td>current frames per second</td></tr>
+  <tr><td><code>FPS_MIN</code>, <code>FPS_MAX</code></td><td>min and max since session start</td></tr>
+  <tr><td><code>CPUA_LOAD</code></td><td>CPU load, %</td></tr>
+  <tr><td><code>CPUA_PACKAGE_TEMP</code></td><td>CPU temperature, °C</td></tr>
+  <tr><td><code>GPU_CORE_LOAD</code></td><td>GPU load, %</td></tr>
+  <tr><td><code>GPU_CORE_TEMP</code></td><td>GPU temperature, °C</td></tr>
+  <tr><td><code>GPU_MEM_USAGE</code></td><td>used video memory, <b>gigabytes</b> (not percent)</td></tr>
+  <tr><td><code>PHYS_LOAD</code></td><td>used system memory, GB</td></tr>
+  <tr><td><code>PHYS_TOTAL</code></td><td>total system memory, prints <code>32.0 GB</code></td></tr>
+</table>
+
+<h2>Macros <code>${...}</code></h2>
+<p>Text fields accept name substitutions. Verified:</p>
+<table>
+  <tr><th>Macro</th><th>Result</th></tr>
+  <tr><td><code>${GPU0}</code>, <code>${GPU0/s}</code></td><td>GPU name, full and short</td></tr>
+  <tr><td><code>${CPU0}</code>, <code>${CPU0/s}</code></td><td>CPU name, full and short</td></tr>
+  <tr><td><code>${GPU0_MEM}</code></td><td><b>used</b> video memory, GB</td></tr>
+  <tr><td><code>${RAM_TOTAL}</code></td><td>total RAM, but without a space: <code>32GB</code></td></tr>
+  <tr><td><code>${CPU0_USAGE}</code></td><td>CPU load</td></tr>
+  <tr><td><code>${DISK0_TOTAL}</code>, <code>${DISK0_FREE}</code></td><td>disk size and free space</td></tr>
+  <tr><td><code>${DAYWEEK/c}</code>, <code>${DAY/s}</code>, <code>${MONTH/sc}</code>, <code>${YEAR}</code></td><td>calendar; <code>/s</code> short, <code>/c</code> capitalised</td></tr>
+  <tr><td><code>${TIME}</code></td><td>current time</td></tr>
+</table>
+<div class="note warn">
+  <p>Total VRAM is missing here too: <code>${GPU0_MEM}</code> is <i>used</i> memory.</p>
+</div>
+
+<h2>The line is missing in game</h2>
+<ol>
+  <li>Restarted FPS Monitor after copying the scene? It only reads scenes at startup.</li>
+  <li>Is the overlay enabled? Default hotkey is <kbd>F11</kbd>.</li>
+  <li>Did the game start before FPS Monitor? Restart the game — the hook attaches on launch.</li>
+  <li>Is the scene active? <b>HUDline</b> must be selected in the program.</li>
+  <li>Game in exclusive fullscreen? Try “borderless window”.</li>
+</ol>
+
+</div>
+
+</div>
+</section>
+
+<!-- ============================================================= ABOUT -->
+<section id="about" class="doc">
+<div class="wrap">
+
+<div data-lang-block="ru">
+
+<h2>Зачем это</h2>
+<p>Оверлей Steam считает кадры только в играх Steam. Всё остальное — Epic, GOG,
+Battle.net, <i>.exe</i> с рабочего стола — остаётся без счётчика или обзаводится
+своим, непохожим. FPS Monitor умеет рисовать в любой игре, но его штатные сцены —
+крупные панели на пол-экрана.</p>
+<p>Эта сцена — одна строка, одинаковая везде: один шрифт, один размер, одно место
+на экране, из какого бы лаунчера игра ни запускалась.</p>
+
+<figure>
+  <img src="docs/row-in-game.png" alt="Строка в игре"
+       onerror="this.parentNode.style.display='none'">
+  <figcaption>В игре: одна линия по центру верхнего края.</figcaption>
+</figure>
+
+<figure>
+  <img src="docs/editor.png" alt="Редактор" onerror="this.parentNode.style.display='none'">
+  <figcaption>Редактор: превью, части строки, поля объёма памяти.</figcaption>
+</figure>
+
+<h2>Совпадение с эталоном</h2>
+<table>
+  <tr><th>Параметр</th><th>Оверлей Steam</th><th>Эта сцена</th></tr>
+  <tr><td>Высота заглавных букв</td><td>8 px</td><td>8 px</td></tr>
+  <tr><td>Шрифт</td><td>—</td><td>Bahnschrift</td></tr>
+  <tr><td>Цвет значений</td><td><span class="swatch" style="background:#b0b0b0"></span>#B0B0B0</td><td><span class="swatch" style="background:#b0b0b0"></span>#B0B0B0</td></tr>
+  <tr><td>FPS</td><td><span class="swatch" style="background:#c17c7c"></span>#C17C7C</td><td><span class="swatch" style="background:#c17c7c"></span>#C17C7C</td></tr>
+  <tr><td>CPU</td><td><span class="swatch" style="background:#adad6f"></span>#ADAD6F</td><td><span class="swatch" style="background:#adad6f"></span>#ADAD6F</td></tr>
+  <tr><td>GPU</td><td><span class="swatch" style="background:#51a465"></span>#51A465</td><td><span class="swatch" style="background:#51a465"></span>#51A465</td></tr>
+  <tr><td>RAM</td><td><span class="swatch" style="background:#987db9"></span>#987DB9</td><td><span class="swatch" style="background:#987db9"></span>#987DB9</td></tr>
+  <tr><td>Положение</td><td>по центру сверху</td><td>по центру сверху</td></tr>
+</table>
+<p>Цвета взяты замером по скриншоту, а не подобраны на глаз; кегль тоже.</p>
+
+<h2>Чего здесь нет</h2>
+<ul>
+  <li><b>Полного объёма видеопамяти сенсором.</b> Его нет ни у FPS Monitor, ни у HWInfo —
+  знаменатель вписывается вручную.</li>
+  <li><b>Выравнивания по правому краю.</b> Игнорируется у групп сенсоров, поэтому вся
+  раскладка — фиксированные слоты.</li>
+  <li><b>Сложения сенсоров.</b> Формул в программе нет: «свободно + занято» посчитать нечем.</li>
+  <li><b>Linux и macOS.</b> FPS Monitor — программа под Windows.</li>
+</ul>
+
+<h2>Безопасность</h2>
+<p>Один HTML без библиотек и один JSON. Ничего не скачивается и никуда не отправляется:
+в файле нет ни одного сетевого вызова, ни CDN, ни счётчиков. Проверяется поиском
+по тексту страницы — <code>http</code>, <code>fetch</code>, <code>eval</code>.</p>
+<p>Сцену вы копируете сами, установщика нет. Права администратора не нужны: папка
+<code>C:\ProgramData\FPSMonitor</code> доступна на запись обычному пользователю.</p>
+<p>Обратная сторона простоты: этот файл ничего не автоматизирует. Скачали JSON —
+положили руками — перезапустили программу.</p>
+
+<h2>Что проверено</h2>
+<p>Вживую на Windows 11, RTX 4070, FPS Monitor и Factorio: сенсоры и макросы из таблиц
+выше, поведение выравнивания, наложение перекрывающихся коробок элементов, размеры
+и цвета эталона. Не проверено: разрешения кроме 2560×1440 (сцена центрируется по этому
+числу), несколько мониторов, карты AMD, старые версии FPS Monitor.</p>
+
+<h2>Лицензия</h2>
+<p>MIT — берите, меняйте, публикуйте свои версии.</p>
+
+</div>
+
+<div data-lang-block="en">
+
+<h2>Why</h2>
+<p>The Steam overlay counts frames in Steam games only. Everything else — Epic, GOG,
+Battle.net, a plain <i>.exe</i> from the desktop — either shows nothing or gets some
+other counter that looks different. FPS Monitor can draw in any game, but its stock
+scenes are large panels covering half the screen.</p>
+<p>This scene is a single line that looks the same everywhere: same font, same size,
+same spot on screen, whichever launcher started the game.</p>
+
+<figure>
+  <img src="docs/row-in-game.png" alt="The line in game"
+       onerror="this.parentNode.style.display='none'">
+  <figcaption>In game: one line at the top centre.</figcaption>
+</figure>
+
+<figure>
+  <img src="docs/editor.png" alt="Editor" onerror="this.parentNode.style.display='none'">
+  <figcaption>Editor: preview, line parts, memory fields.</figcaption>
+</figure>
+
+<h2>Match against the reference</h2>
+<table>
+  <tr><th>Property</th><th>Steam overlay</th><th>This scene</th></tr>
+  <tr><td>Cap height</td><td>8 px</td><td>8 px</td></tr>
+  <tr><td>Font</td><td>—</td><td>Bahnschrift</td></tr>
+  <tr><td>Value colour</td><td><span class="swatch" style="background:#b0b0b0"></span>#B0B0B0</td><td><span class="swatch" style="background:#b0b0b0"></span>#B0B0B0</td></tr>
+  <tr><td>FPS</td><td><span class="swatch" style="background:#c17c7c"></span>#C17C7C</td><td><span class="swatch" style="background:#c17c7c"></span>#C17C7C</td></tr>
+  <tr><td>CPU</td><td><span class="swatch" style="background:#adad6f"></span>#ADAD6F</td><td><span class="swatch" style="background:#adad6f"></span>#ADAD6F</td></tr>
+  <tr><td>GPU</td><td><span class="swatch" style="background:#51a465"></span>#51A465</td><td><span class="swatch" style="background:#51a465"></span>#51A465</td></tr>
+  <tr><td>RAM</td><td><span class="swatch" style="background:#987db9"></span>#987DB9</td><td><span class="swatch" style="background:#987db9"></span>#987DB9</td></tr>
+  <tr><td>Position</td><td>top centre</td><td>top centre</td></tr>
+</table>
+<p>Colours and font size were measured from a screenshot, not eyeballed.</p>
+
+<h2>What is missing</h2>
+<ul>
+  <li><b>Total VRAM as a sensor.</b> Neither FPS Monitor nor HWInfo exposes it, so the
+  denominator is typed by hand.</li>
+  <li><b>Right alignment.</b> Ignored on sensor groups, hence fixed slots everywhere.</li>
+  <li><b>Sensor arithmetic.</b> The program has no formulas, so “free + used” cannot be summed.</li>
+  <li><b>Linux and macOS.</b> FPS Monitor is a Windows program.</li>
+</ul>
+
+<h2>Security</h2>
+<p>One HTML file with no libraries and one JSON. Nothing is downloaded or sent anywhere:
+the page has no network calls, no CDN, no analytics. Check it by searching the file for
+<code>http</code>, <code>fetch</code> and <code>eval</code>.</p>
+<p>You copy the scene yourself — there is no installer. No admin rights needed: ordinary
+users can write to <code>C:\ProgramData\FPSMonitor</code>.</p>
+<p>The flip side of that simplicity: nothing is automated. Download the JSON, drop it in,
+restart the program.</p>
+
+<h2>What was tested</h2>
+<p>On Windows 11, RTX 4070, FPS Monitor and Factorio: the sensors and macros listed above,
+alignment behaviour, overlap of colliding element boxes, reference sizes and colours.
+Not tested: resolutions other than 2560×1440 (the scene centres against that number),
+multiple monitors, AMD cards, older FPS Monitor builds.</p>
+
+<h2>Licence</h2>
+<p>MIT — take it, change it, publish your own version.</p>
+
+</div>
+
+</div>
+</section>
+</main>
+
+<footer>
+  <span data-t="footer"></span>
+</footer>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------ переводы */
+const I18N = {
+  ru: {
+    tagline: "строка как в оверлее Steam — для любой игры",
+    tab_edit: "Строка", tab_help: "Установка", tab_about: "О проекте",
+    f_screen: "Ширина экрана", f_zoom: "Масштаб", f_zoom_fit: "по ширине",
+    f_vram: "Видеопамять, ГБ", f_ram: "ОЗУ, ГБ", f_ram_live: "ОЗУ брать из сенсора",
+    th_type: "тип", th_label: "подпись / текст", th_sensors: "сенсоры (через запятую)",
+    th_color: "цвет", th_slot: "слот", th_gap: "отступ",
+    btn_download: "Скачать HUDline.json",
+    download_hint: "Файл положить в C:\\ProgramData\\FPSMonitor\\Scenes\\ и перезапустить FPS Monitor.",
+    kind_cap: "текст", kind_grp: "сенсор", kind_sep: "разделитель", kind_clock: "часы",
+    ph_vram: "подпись видеопамяти", ph_clock: "время ЧЧ:ММ",
+    units: "единицы", remove: "убрать", clockmode: "24 часа, без секунд",
+    status_ready: "готово",
+    status_saved: "файл скачан · положите его в Scenes и перезапустите FPS Monitor",
+    status_color: "цвет пишется как #RRGGBB",
+    meta: (n, z, shift, ink) =>
+      `слоты ${n} px · масштаб ${z}× · в игре сдвиг ${shift}, чернила с ${ink} px`,
+    footer: "HUDline · Steam-подобный OSD для FPS Monitor · MIT · ни одного сетевого запроса"
+  },
+  en: {
+    tagline: "a Steam-style line for any game",
+    tab_edit: "Line", tab_help: "Install", tab_about: "About",
+    f_screen: "Screen width", f_zoom: "Zoom", f_zoom_fit: "fit width",
+    f_vram: "VRAM, GB", f_ram: "RAM, GB", f_ram_live: "RAM from sensor",
+    th_type: "type", th_label: "label / text", th_sensors: "sensors (comma separated)",
+    th_color: "colour", th_slot: "slot", th_gap: "gap",
+    btn_download: "Download HUDline.json",
+    download_hint: "Put the file into C:\\ProgramData\\FPSMonitor\\Scenes\\ and restart FPS Monitor.",
+    kind_cap: "text", kind_grp: "sensor", kind_sep: "separator", kind_clock: "clock",
+    ph_vram: "video memory label", ph_clock: "time HH:MM",
+    units: "units", remove: "remove", clockmode: "24-hour, no seconds",
+    status_ready: "ready",
+    status_saved: "file downloaded · move it to Scenes and restart FPS Monitor",
+    status_color: "colour is written as #RRGGBB",
+    meta: (n, z, shift, ink) =>
+      `slots ${n} px · zoom ${z}× · in game shift ${shift}, ink starts at ${ink} px`,
+    footer: "HUDline · Steam-style OSD for FPS Monitor · MIT · zero network requests"
+  }
+};
+
+let LANG = "ru";
+try { LANG = localStorage.getItem("osdline-lang") || LANG; } catch (e) {}
+if (!I18N[LANG]) {
+  const nav = (navigator.language || "ru").toLowerCase();
+  LANG = nav.indexOf("ru") === 0 ? "ru" : "en";
+}
+const T = k => (I18N[LANG][k] !== undefined ? I18N[LANG][k] : k);
+
+/* ---------------------------------------------------------------- модель
+   kind: cap — литеральный текст, grp — группа сенсоров, sep — разделитель,
+         clock — часы (класс time-overlay)
+   slot — ширина под худший случай, gap — отступ перед частью, color — #RRGGBB */
+const DEFAULT_PARTS = () => ([
+  { kind:"cap", text:"FPS", dev:"", sensors:[], units:false, slot:21, gap:0,  color:"#C17C7C", sample:"" },
+  { kind:"grp", text:"", dev:"FPS", sensors:["FPS_CURRENT"], units:false, slot:24, gap:8, color:"#B0B0B0", sample:"60" },
+  { kind:"cap", text:"\u2193", dev:"", sensors:[], units:false, slot:9, gap:7, color:"#B0B0B0", sample:"" },
+  { kind:"grp", text:"", dev:"FPS", sensors:["FPS_MIN"], units:false, slot:24, gap:4, color:"#B0B0B0", sample:"15" },
+  { kind:"cap", text:"\u2191", dev:"", sensors:[], units:false, slot:9, gap:7, color:"#B0B0B0", sample:"" },
+  { kind:"grp", text:"", dev:"FPS", sensors:["FPS_MAX"], units:false, slot:24, gap:4, color:"#B0B0B0", sample:"538" },
+  { kind:"sep", text:"|", dev:"", sensors:[], units:false, slot:4, gap:12, color:"#6E6E6E", sample:"" },
+  { kind:"cap", text:"CPU", dev:"", sensors:[], units:false, slot:22, gap:12, color:"#ADAD6F", sample:"" },
+  { kind:"grp", text:"", dev:"CPU", sensors:["CPUA_LOAD","CPUA_PACKAGE_TEMP"], units:true, slot:64, gap:7, color:"#B0B0B0", sample:"19 % 62 \u00B0C" },
+  { kind:"sep", text:"|", dev:"", sensors:[], units:false, slot:4, gap:12, color:"#6E6E6E", sample:"" },
+  { kind:"cap", text:"GPU", dev:"", sensors:[], units:false, slot:22, gap:12, color:"#51A465", sample:"" },
+  { kind:"grp", text:"", dev:"GPU", sensors:["GPU_CORE_LOAD","GPU_CORE_TEMP"], units:true, slot:64, gap:7, color:"#B0B0B0", sample:"22 % 43 \u00B0C" },
+  { kind:"grp", text:"", dev:"GPU", sensors:["GPU_MEM_USAGE"], units:false, slot:18, gap:7, color:"#B0B0B0", sample:"3.2" },
+  { kind:"cap", text:"", vram:true, dev:"", sensors:[], units:false, slot:43, gap:4, color:"#B0B0B0", sample:"" },
+  { kind:"sep", text:"|", dev:"", sensors:[], units:false, slot:4, gap:12, color:"#6E6E6E", sample:"" },
+  { kind:"cap", text:"RAM", dev:"", sensors:[], units:false, slot:24, gap:12, color:"#987DB9", sample:"" },
+  { kind:"grp", text:"", dev:"RAM", sensors:["PHYS_LOAD"], units:false, slot:19, gap:7, color:"#B0B0B0", sample:"14.3" },
+  { kind:"cap", text:"/", dev:"", sensors:[], units:false, slot:6, gap:4, color:"#B0B0B0", sample:"" },
+  { kind:"grp", text:"", dev:"RAM", sensors:["PHYS_TOTAL"], units:true, slot:40, gap:3, color:"#B0B0B0", sample:"32.0 GB", ramLive:true },
+  { kind:"sep", text:"|", dev:"", sensors:[], units:false, slot:4, gap:12, color:"#6E6E6E", sample:"" },
+  { kind:"cap", text:"TIME", dev:"", sensors:[], units:false, slot:26, gap:12, color:"#7C96C1", sample:"" },
+  { kind:"clock", text:"", dev:"", sensors:[], units:false, slot:27, gap:8, color:"#B0B0B0", sample:"12:51" }
+]);
+
+let PARTS = DEFAULT_PARTS();
+const SCENE_NAME = "HUDline.json";
+const FONT = { main: { family: "Bahnschrift", size: 8400, style: 1 } };
+
+/* ---------------------------------------------------------------- утилиты */
+const $ = id => document.getElementById(id);
+const num = v => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : 0; };
+const pad2 = n => (n < 10 ? "0" + n : "" + n);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hexToFF = h => "FF" + h.replace("#","").toUpperCase();
+const hexToArr = h => { const x = h.replace("#","");
+  return [parseInt(x.substr(0,2),16), parseInt(x.substr(2,2),16), parseInt(x.substr(4,2),16), 255]; };
+
+function vramText() { return "/ " + ($("vram").value || "").trim() + " GB"; }
+function ramText()  { return "/ " + ($("ramTotal").value || "").trim() + " GB"; }
+
+/* ---------------------------------------------------------------- раскладка */
+function layout() {
+  const xs = []; let pos = 0;
+  for (const p of PARTS) { pos += num(p.gap); xs.push(pos); pos += num(p.slot); }
+  return { xs, total: pos };
+}
+function shiftFor(total) {
+  const sw = num($("screenW").value) || 2560;
+  const s = Math.floor((sw - total) / 2) - 4 + 7 - 3;
+  return s < 0 ? 0 : s;
+}
+
+/* ---------------------------------------------------------------- превью */
+function partText(p) {
+  if (p.kind === "clock") { const d = new Date(); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+  if (p.vram) return vramText();
+  if (p.kind === "grp") {
+    if (p.ramLive && !$("ramLive").checked) return ramText().replace("/", "").trim();
+    return p.sample || p.sensors.join(" ");
+  }
+  return p.text;
+}
+
+function renderPreview() {
+  const lay = layout();
+  let z = parseInt($("zoom").value, 10);
+  const box = document.querySelector(".previewbox");
+  const avail = Math.max(320, box.clientWidth - 40);
+  const auto = Math.max(1, Math.floor((avail / Math.max(1, lay.total)) * 2) / 2);
+  if (!z) z = auto;
+  const shift = shiftFor(lay.total);
+  const left0 = Math.max(10, Math.floor((box.clientWidth - lay.total * z) / 2));
+  let html = "";
+  PARTS.forEach((p, i) => {
+    const txt = partText(p);
+    if (!txt) return;
+    const left = left0 + lay.xs[i] * z;
+    const top = Math.round((52 - 11 * z) / 2);
+    html += `<span style="left:${left}px;top:${top}px;color:${p.color};` +
+            `font-size:${11 * z}px">${esc(txt)}</span>`;
+  });
+  $("preview").innerHTML = html;
+  $("meta").textContent = I18N[LANG].meta(lay.total, z, shift, lay.xs[0] + shift);
+}
+
+/* ---------------------------------------------------------------- таблица */
+const KIND_KEY = { cap:"kind_cap", grp:"kind_grp", sep:"kind_sep", clock:"kind_clock" };
+
+function renderTable() {
+  let html = "";
+  PARTS.forEach((p, i) => {
+    html += "<tr>";
+    html += `<td class="n">${i + 1}</td>`;
+    html += `<td class="k">${esc(T(KIND_KEY[p.kind] || p.kind))}</td>`;
+
+    if (p.kind === "grp" || p.kind === "clock") {
+      const v = p.kind === "clock" ? T("ph_clock") : p.dev;
+      html += `<td><input class="t" style="color:#6d757c" value="${esc(v)}" disabled></td>`;
+    } else if (p.vram) {
+      html += `<td><input class="t" value="${esc(T("ph_vram"))}" style="color:#6d757c" disabled></td>`;
+    } else {
+      html += `<td><input class="t" value="${esc(p.text)}"
+        onchange="setField(${i},'text',this.value)"></td>`;
+    }
+
+    if (p.kind === "grp") {
+      html += `<td><input class="t" value="${esc(p.sensors.join(", "))}"
+        onchange="setSensors(${i},this.value)">
+        <label class="inl" style="font-size:11px">
+        <input type="checkbox" ${p.units ? "checked" : ""}
+          onchange="setField(${i},'units',this.checked)"> ${esc(T("units"))}</label></td>`;
+    } else if (p.kind === "clock") {
+      html += `<td><input class="t" style="color:#6d757c"
+        value="${esc(T("clockmode"))}" disabled></td>`;
+    } else {
+      html += "<td></td>";
+    }
+
+    html += `<td><span class="sw" style="background:${p.color}"></span>
+      <input class="col" value="${p.color.toUpperCase()}"
+        onchange="setColor(${i},this.value)"></td>`;
+    html += `<td><input class="sm" value="${p.slot}"
+      onchange="setField(${i},'slot',this.value)"></td>`;
+    html += `<td><input class="sm" value="${p.gap}"
+      onchange="setField(${i},'gap',this.value)"></td>`;
+    html += `<td>${p.kind === "clock" ? "" :
+      `<a class="del" href="#" onclick="delPart(${i});return false">${esc(T("remove"))}</a>`}</td>`;
+    html += "</tr>";
+  });
+  $("rows").innerHTML = html;
+}
+
+function setField(i, key, val) {
+  if (key === "units") PARTS[i].units = !!val;
+  else if (key === "slot" || key === "gap") PARTS[i][key] = num(val);
+  else PARTS[i][key] = val;
+  refresh();
+}
+function setSensors(i, val) {
+  PARTS[i].sensors = String(val).split(",").map(s => s.trim()).filter(Boolean);
+  refresh();
+}
+function setColor(i, val) {
+  const v = String(val).toUpperCase();
+  if (!/^#[0-9A-F]{6}$/.test(v)) { setStatus(T("status_color"), "err"); return; }
+  PARTS[i].color = v;
+  refresh();
+}
+function delPart(i) { if (PARTS[i].kind !== "clock") { PARTS.splice(i, 1); refresh(); } }
+
+function refresh() { renderTable(); renderPreview(); }
+
+/* ---------------------------------------------------------------- сборка */
+function buildScene() {
+  const lay = layout();
+  const shift = shiftFor(lay.total);
+  const items = [];
+
+  PARTS.forEach((p, i) => {
+    const x = lay.xs[i] + shift;
+    const w = num(p.slot) + 6;   // +6: коробка слота не наезжает на соседа
+
+    if (p.kind === "grp") {
+      items.push({
+        "class": "sysinfo2-overlay-simple", name: "G" + i,
+        "pos-x": x, "pos-y": 10, "size-x": w, "size-y": 26,
+        font: JSON.parse(JSON.stringify(FONT)),
+        colors: { base: hexToArr(p.color), "outline-type": 1, shadow1: [0,0,0,255] },
+        "draw-names": false, "draw-units": !!p.units, "small-units": false,
+        "sensors-indent": 0.0, enabled: true,
+        "anti-aliasing": true, "capture-flags": 3, "color-filter": [255,255,255,255],
+        "keep-aspect": true, "line-height": 1000, "scale-x": 1000, "scale-y": 1000,
+        "sensor-color-device": false, "toggle-hotkey": [0,0,0,0], "update-rate": 2,
+        devices: [
+          { name: "FPS", title: "FPS", color: "#FFC17C7C", enabled: p.dev === "FPS",
+            sensors: ["FPS_CURRENT","FPS_MIN","FPS_MAX","FPS_AVG","FPS_PERC_1","FPS_PERC_01"]
+              .map(s => ({ alertID: 0, dummy: false, enabled: p.dev === "FPS" && p.sensors.includes(s),
+                           lineSeparator: false, name: s })) },
+          { name: "CPU", title: "CPU", color: "#FFADAD6F", enabled: p.dev === "CPU",
+            sensors: ["CPUA_LOAD","CPUA_PACKAGE_TEMP","CPUA_FREQ","CPUA_VCORE_VOLT","CPUA_FAN_RPM"]
+              .map(s => ({ alertID: 0, dummy: false, enabled: p.dev === "CPU" && p.sensors.includes(s),
+                           lineSeparator: false, name: s })) },
+          { name: "GPU", title: "GPU", color: "#FF51A465", enabled: p.dev === "GPU",
+            sensors: ["GPU_CORE_LOAD","GPU_CORE_TEMP","GPU_MEM_USAGE","GPU_CORE_CLOCK","GPU_FAN_SPEED"]
+              .map(s => ({ alertID: 0, dummy: false, enabled: p.dev === "GPU" && p.sensors.includes(s),
+                           lineSeparator: false, name: s })) },
+          { name: "RAM", title: "RAM", color: "#FF987DB9", enabled: p.dev === "RAM",
+            sensors: ["PHYS_LOAD","PHYS_TOTAL","PHYS_AVAIL","PAGE_LOAD"]
+              .map(s => ({ alertID: 0, dummy: false, enabled: p.dev === "RAM" && p.sensors.includes(s),
+                           lineSeparator: false, name: s })) }
+        ]
+      });
+
+    } else if (p.kind === "clock") {
+      items.push({
+        "class": "time-overlay", name: "CLOCK",
+        "pos-x": x, "pos-y": 10, "size-x": w, "size-y": 26,
+        font: JSON.parse(JSON.stringify(FONT)),
+        colors: { base: hexToArr(p.color), "outline-type": 1, shadow1: [0,0,0,255] },
+        mode: "clock", clock: { "24-hour": true, seconds: false, day: false },
+        "right-align": 0, "left-align": true, enabled: true,
+        "anti-aliasing": true, "capture-flags": 3, "color-filter": [255,255,255,255],
+        "keep-aspect": true, "scale-x": 1000, "scale-y": 1000,
+        "stopwatch": false, "timer": false, "update-rate": 2
+      });
+
+    } else {
+      const text = p.vram ? vramText() : p.text;
+      items.push({
+        "class": "caption-text-overlay", name: "T" + i, text: text,
+        "pos-x": x, "pos-y": 10, "size-x": w, "size-y": 26,
+        font: JSON.parse(JSON.stringify(FONT)),
+        colors: { base: hexToFF(p.color), "outline-type": 1,
+                  outline: "FF000000", outline2: "FF000000" },
+        "right-align": 0, enabled: true,
+        "anti-aliasing": true, "capture-flags": 3, "color-filter": [255,255,255,255],
+        "keep-aspect": true, "scale-x": 1000, "scale-y": 1000,
+        "toggle-hotkey": [0,0,0,0], "update-rate": 2
+      });
+    }
+  });
+
+  return JSON.stringify({ items: items, "load-hotkey": [0,0,0,0], version: 2 }, null, 2);
+}
+
+/* ---------------------------------------------------------------- скачивание */
+function setStatus(msg, cls) { const e = $("status"); e.textContent = msg; e.className = cls || ""; }
+
+function downloadJSON() {
+  const json = buildScene();
+  const blob = new Blob([json], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = SCENE_NAME;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setStatus(T("status_saved"), "ok");
+}
+
+/* ---------------------------------------------------------------- язык */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.getAttribute("data-t");
+    if (typeof I18N[LANG][key] === "string") el.textContent = I18N[LANG][key];
+  });
+  document.querySelectorAll("[data-lang-block]").forEach(el => {
+    el.style.display = el.getAttribute("data-lang-block") === LANG ? "" : "none";
+  });
+  document.querySelectorAll(".lang button").forEach(b => {
+    b.classList.toggle("on", b.getAttribute("data-lang") === LANG);
+  });
+  try { localStorage.setItem("osdline-lang", LANG); } catch (e) {}
+  refresh();
+  // статус — служебный текст, его надо переписать на новом языке,
+  // если он сейчас показывает одно из «готово» или пуст
+  const st = document.getElementById("status");
+  const ready = [I18N.ru.status_ready, I18N.en.status_ready];
+  if (!st.textContent || ready.indexOf(st.textContent) >= 0) setStatus(T("status_ready"));
+}
+
+document.querySelectorAll(".lang button").forEach(b => {
+  b.onclick = () => { LANG = b.getAttribute("data-lang"); applyLang(); };
+});
+
+/* ---------------------------------------------------------------- вкладки */
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
+    document.querySelectorAll("section").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $(b.dataset.tab).classList.add("on");
+  };
+});
+
+applyLang();
+</script>
+</body>
+</html>

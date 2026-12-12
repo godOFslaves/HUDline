@@ -1,0 +1,2442 @@
+{
+  "items": [
+    {
+      "class": "caption-text-overlay",
+      "name": "T0",
+      "text": "FPS",
+      "pos-x": 942,
+      "pos-y": 10,
+      "size-x": 27,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFC17C7C",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G1",
+      "pos-x": 971,
+      "pos-y": 10,
+      "size-x": 30,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": false,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T2",
+      "text": "↓",
+      "pos-x": 1002,
+      "pos-y": 10,
+      "size-x": 15,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFB0B0B0",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G3",
+      "pos-x": 1015,
+      "pos-y": 10,
+      "size-x": 30,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": false,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T4",
+      "text": "↑",
+      "pos-x": 1046,
+      "pos-y": 10,
+      "size-x": 15,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFB0B0B0",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G5",
+      "pos-x": 1059,
+      "pos-y": 10,
+      "size-x": 30,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": false,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T6",
+      "text": "|",
+      "pos-x": 1095,
+      "pos-y": 10,
+      "size-x": 10,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF6E6E6E",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T7",
+      "text": "CPU",
+      "pos-x": 1111,
+      "pos-y": 10,
+      "size-x": 28,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFADAD6F",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G8",
+      "pos-x": 1140,
+      "pos-y": 10,
+      "size-x": 70,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": true,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T9",
+      "text": "|",
+      "pos-x": 1216,
+      "pos-y": 10,
+      "size-x": 10,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF6E6E6E",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T10",
+      "text": "GPU",
+      "pos-x": 1232,
+      "pos-y": 10,
+      "size-x": 28,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF51A465",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G11",
+      "pos-x": 1261,
+      "pos-y": 10,
+      "size-x": 70,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": true,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G12",
+      "pos-x": 1332,
+      "pos-y": 10,
+      "size-x": 24,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": false,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T13",
+      "text": "/ 12.0 GB",
+      "pos-x": 1354,
+      "pos-y": 10,
+      "size-x": 49,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFB0B0B0",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T14",
+      "text": "|",
+      "pos-x": 1409,
+      "pos-y": 10,
+      "size-x": 10,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF6E6E6E",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T15",
+      "text": "RAM",
+      "pos-x": 1425,
+      "pos-y": 10,
+      "size-x": 30,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF987DB9",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G16",
+      "pos-x": 1456,
+      "pos-y": 10,
+      "size-x": 25,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": false,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T17",
+      "text": "/",
+      "pos-x": 1479,
+      "pos-y": 10,
+      "size-x": 12,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FFB0B0B0",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "sysinfo2-overlay-simple",
+      "name": "G18",
+      "pos-x": 1488,
+      "pos-y": 10,
+      "size-x": 46,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "draw-names": false,
+      "draw-units": true,
+      "small-units": false,
+      "sensors-indent": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "line-height": 1000,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "sensor-color-device": false,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2,
+      "devices": [
+        {
+          "name": "FPS",
+          "title": "FPS",
+          "color": "#FFC17C7C",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_CURRENT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MIN"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_MAX"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_AVG"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_1"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "FPS_PERC_01"
+            }
+          ]
+        },
+        {
+          "name": "CPU",
+          "title": "CPU",
+          "color": "#FFADAD6F",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_PACKAGE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FREQ"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_VCORE_VOLT"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "CPUA_FAN_RPM"
+            }
+          ]
+        },
+        {
+          "name": "GPU",
+          "title": "GPU",
+          "color": "#FF51A465",
+          "enabled": false,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_TEMP"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_MEM_USAGE"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_CORE_CLOCK"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "GPU_FAN_SPEED"
+            }
+          ]
+        },
+        {
+          "name": "RAM",
+          "title": "RAM",
+          "color": "#FF987DB9",
+          "enabled": true,
+          "sensors": [
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_LOAD"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": true,
+              "lineSeparator": false,
+              "name": "PHYS_TOTAL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PHYS_AVAIL"
+            },
+            {
+              "alertID": 0,
+              "dummy": false,
+              "enabled": false,
+              "lineSeparator": false,
+              "name": "PAGE_LOAD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T19",
+      "text": "|",
+      "pos-x": 1540,
+      "pos-y": 10,
+      "size-x": 10,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF6E6E6E",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "caption-text-overlay",
+      "name": "T20",
+      "text": "TIME",
+      "pos-x": 1556,
+      "pos-y": 10,
+      "size-x": 32,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": "FF7C96C1",
+        "outline-type": 1,
+        "outline": "FF000000",
+        "outline2": "FF000000"
+      },
+      "right-align": 0,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "toggle-hotkey": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "update-rate": 2
+    },
+    {
+      "class": "time-overlay",
+      "name": "CLOCK",
+      "pos-x": 1590,
+      "pos-y": 10,
+      "size-x": 33,
+      "size-y": 26,
+      "font": {
+        "main": {
+          "family": "Bahnschrift",
+          "size": 8400,
+          "style": 1
+        }
+      },
+      "colors": {
+        "base": [
+          176,
+          176,
+          176,
+          255
+        ],
+        "outline-type": 1,
+        "shadow1": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "mode": "clock",
+      "clock": {
+        "24-hour": true,
+        "seconds": false,
+        "day": false
+      },
+      "right-align": 0,
+      "left-align": true,
+      "enabled": true,
+      "anti-aliasing": true,
+      "capture-flags": 3,
+      "color-filter": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "keep-aspect": true,
+      "scale-x": 1000,
+      "scale-y": 1000,
+      "stopwatch": false,
+      "timer": false,
+      "update-rate": 2
+    }
+  ],
+  "load-hotkey": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "version": 2
+}
