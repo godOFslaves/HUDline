@@ -18,6 +18,15 @@ Battle.net, обычный `.exe` с рабочего стола — остаё�
 FPS 60 ↓15 ↑538 | CPU 19 % 62 °C | GPU 22 % 43 °C 3.2 /12.0 GB | RAM 14.3 /32.0 GB | TIME 12:51
 ```
 
+## Скачать
+
+**[HUDline.zip](https://github.com/godOFslaves/HUDline/releases/latest/download/HUDline.zip)** — два файла,
+`index.html` и `HUDline.json`. Распакуйте в любую папку.
+
+Ни GitHub Actions, ни установщика, ни зависимостей: собранный архив весит меньше 60 КБ.
+Если менять ничего не хотите — берите один `HUDline.json` из архива и пропускайте
+редактор. Права администратора не нужны, папка сцен доступна на запись обычному пользователю.
+
 ## Установка
 
 1. Откройте `index.html` двойным щелчком — это редактор, сетевых запросов в нём нет.
@@ -26,9 +35,6 @@ FPS 60 ↓15 ↑538 | CPU 19 % 62 °C | GPU 22 % 43 °C 3.2 /12.0 GB | RAM 14.3 
 4. Перезапустите FPS Monitor — сцены читаются только при старте.
 5. Выберите сцену **HUDline** в списке сцен программы.
 6. В игре нажмите <kbd>F11</kbd>. Если игра запускалась раньше — перезапустите её.
-
-Установщика нет намеренно: это два файла, один из которых вы копируете сами.
-Права администратора не нужны, папка сцен доступна на запись обычному пользователю.
 
 ## Настройка под свою машину
 
@@ -100,6 +106,9 @@ Built to match the Steam overlay and driven by [FPS Monitor](https://fpsmon.com/
 
 ![Editor, English UI](docs/editor-en.png)
 
+**[Download HUDline.zip](https://github.com/godOFslaves/HUDline/releases/latest/download/HUDline.zip)** —
+`index.html` and `HUDline.json`. Unpack anywhere.
+
 1. Open `index.html` — a self-contained editor with zero network calls.
 2. Tweak the line and click **Download HUDline.json**.
 3. Put the file into `C:\ProgramData\FPSMonitor\Scenes\`.
@@ -107,8 +116,8 @@ Built to match the Steam overlay and driven by [FPS Monitor](https://fpsmon.com/
 5. Select the **HUDline** scene in the program.
 6. Press <kbd>F11</kbd> in game; restart the game if it was already running.
 
-There is no installer on purpose: two files, one of which you copy yourself. No admin
-rights required.
+If you do not need changes, skip the editor and use `HUDline.json` from the archive as is.
+No installer, no admin rights, no dependencies: the archive is under 60 KB.
 
 ### Configuration
 
